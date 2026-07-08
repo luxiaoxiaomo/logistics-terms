@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>物流供应链术语学习中心</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0f1117;--surface:#1a1d27;--card:#222536;
+  --border:#2e3247;--text:#e4e6f0;--text-dim:#8b8fa7;--text-muted:#5c6078;
+  --radius:16px;--radius-sm:10px;
+  --transition:all .3s cubic-bezier(.4,0,.2,1);
+}
+html.light{
+  --bg:#f5f6fa;--surface:#fff;--card:#f0f1f6;
+  --border:#dddee6;--text:#1a1d27;--text-dim:#5c6078;--text-muted:#8b8fa7;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background .3s,color .3s;display:flex;align-items:center;justify-content:center}
+.page{max-width:1000px;width:100%;padding:40px 20px}
+.theme-toggle{position:fixed;top:24px;right:24px;width:44px;height:44px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.2em;transition:var(--transition);z-index:10}
+.theme-toggle:hover{border-color:#6c8aff;color:#6c8aff}
+
+.hero{text-align:center;margin-bottom:48px}
+.hero-icon{font-size:3.6em;margin-bottom:16px;display:block}
+.hero h1{font-size:2.4em;font-weight:800;margin-bottom:12px;background:linear-gradient(135deg,#6c8aff,#a78bfa,#f59e0b,#e11d48);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{color:var(--text-dim);font-size:1.1em;max-width:520px;margin:0 auto;line-height:1.7}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px 28px;transition:var(--transition);cursor:pointer;text-decoration:none;color:inherit;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;border-radius:var(--radius) var(--radius) 0 0;transition:height .3s}
+.card:hover{border-color:transparent;transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.card:hover::before{height:6px}
+
+.card.wms::before{background:linear-gradient(90deg,#6c8aff,#22d3ee)}
+.card.wms:hover{box-shadow:0 12px 40px rgba(108,138,255,.2)}
+.card.bms::before{background:linear-gradient(90deg,#f59e0b,#fb923c)}
+.card.bms:hover{box-shadow:0 12px 40px rgba(245,158,11,.2)}
+.card.oms::before{background:linear-gradient(90deg,#8b5cf6,#a78bfa)}
+.card.oms:hover{box-shadow:0 12px 40px rgba(139,92,246,.2)}
+.card.tms::before{background:linear-gradient(90deg,#0891b2,#22d3ee)}
+.card.tms:hover{box-shadow:0 12px 40px rgba(8,145,178,.2)}
+.card.yms::before{background:linear-gradient(90deg,#e11d48,#fb7185)}
+.card.yms:hover{box-shadow:0 12px 40px rgba(225,29,72,.2)}
+.card.ff::before{background:linear-gradient(90deg,#10b981,#34d399)}
+.card.ff:hover{box-shadow:0 12px 40px rgba(16,185,129,.2)}
+
+.card-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.8em;margin-bottom:16px}
+.card.wms .card-icon{background:rgba(108,138,255,.1);color:#6c8aff}
+.card.bms .card-icon{background:rgba(245,158,11,.1);color:#f59e0b}
+.card.oms .card-icon{background:rgba(139,92,246,.1);color:#8b5cf6}
+.card.tms .card-icon{background:rgba(8,145,178,.1);color:#0891b2}
+.card.yms .card-icon{background:rgba(225,29,72,.1);color:#e11d48}
+.card.ff .card-icon{background:rgba(16,185,129,.1);color:#10b981}
+
+.card h2{font-size:1.25em;font-weight:700;margin-bottom:4px}
+.card .card-full{font-size:.82em;color:var(--text-muted);margin-bottom:12px}
+.card .card-desc{color:var(--text-dim);font-size:.9em;line-height:1.7;margin-bottom:16px;flex:1}
+
+.card-stats{display:flex;gap:12px;flex-wrap:wrap}
+.card-stat{display:flex;align-items:center;gap:5px;font-size:.82em;color:var(--text-muted)}
+.card-stat .dot{width:7px;height:7px;border-radius:50%}
+.card.wms .dot{background:#6c8aff}
+.card.bms .dot{background:#f59e0b}
+.card.oms .dot{background:#8b5cf6}
+.card.tms .dot{background:#0891b2}
+.card.yms .dot{background:#e11d48}
+.card.ff .dot{background:#10b981}
+
+.card-arrow{position:absolute;right:24px;top:50%;transform:translateY(-50%);font-size:1.3em;color:var(--text-muted);opacity:0;transition:var(--transition)}
+.card:hover .card-arrow{opacity:1;right:20px}
+
+.card-progress{margin-top:14px}
+.progress-bar{height:5px;background:var(--bg);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;border-radius:3px;transition:width .5s}
+.card.wms .progress-fill{background:linear-gradient(90deg,#6c8aff,#22d3ee)}
+.card.bms .progress-fill{background:linear-gradient(90deg,#f59e0b,#fb923c)}
+.card.oms .progress-fill{background:linear-gradient(90deg,#8b5cf6,#a78bfa)}
+.card.tms .progress-fill{background:linear-gradient(90deg,#0891b2,#22d3ee)}
+.card.yms .progress-fill{background:linear-gradient(90deg,#e11d48,#fb7185)}
+.card.ff .progress-fill{background:linear-gradient(90deg,#10b981,#34d399)}
+.progress-label{display:flex;justify-content:space-between;margin-top:5px;font-size:.75em;color:var(--text-muted)}
+
+.footer{text-align:center;margin-top:48px;color:var(--text-muted);font-size:.85em;line-height:1.8}
+.footer kbd{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:2px 8px;font-size:.88em;font-family:inherit}
+
+@media(max-width:480px){
+  .hero h1{font-size:1.6em}
+  .hero-icon{font-size:2.8em}
+  .cards{grid-template-columns:1fr}
+  .card{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="btnTheme" onclick="toggleTheme()">&#9790;</button>
+<div class="page">
+  <div class="hero">
+    <span class="hero-icon">&#128218;</span>
+    <h1>物流供应链术语学习中心</h1>
+    <p>制造主机厂 / 货代 / 跨境电商全场景覆盖<br>选择一个系统模块开始学习</p>
+  </div>
+
+  <div class="cards">
+    <a class="card wms" href="wms-learning.html">
+      <div class="card-icon">&#127970;</div>
+      <h2>WMS 仓储管理系统</h2>
+      <div class="card-full">Warehouse Management System</div>
+      <div class="card-desc">库区库位、出入库操作、库存管控、硬件自动化、系统集成、跨境海外仓等全模块术语。</div>
+      <div class="card-stats">
+        <div class="card-stat"><span class="dot"></span><span id="wmsTotal">86</span> 个术语</div>
+        <div class="card-stat"><span class="dot"></span>闪卡 / 测验 / 配对</div>
+      </div>
+      <div class="card-progress">
+        <div class="progress-bar"><div class="progress-fill" id="wmsProgress" style="width:0%"></div></div>
+        <div class="progress-label"><span>学习进度</span><span id="wmsPercent">0%</span></div>
+      </div>
+      <div class="card-arrow">&#8594;</div>
+    </a>
+
+    <a class="card oms" href="oms-learning.html">
+      <div class="card-icon">&#128230;</div>
+      <h2>OMS 订单管理系统</h2>
+      <div class="card-full">Order Management System</div>
+      <div class="card-desc">订单聚合、履约路由、拆单合单、订单状态流转、电商/制造专属术语。</div>
+      <div class="card-stats">
+        <div class="card-stat"><span class="dot"></span><span id="omsTotal">23</span> 个术语</div>
+        <div class="card-stat"><span class="dot"></span>间隔复习 / 错题本</div>
+      </div>
+      <div class="card-progress">
+        <div class="progress-bar"><div class="progress-fill" id="omsProgress" style="width:0%"></div></div>
+        <div class="progress-label"><span>学习进度</span><span id="omsPercent">0%</span></div>
+      </div>
+      <div class="card-arrow">&#8594;</div>
+    </a>
+
+    <a class="card tms" href="tms-learning.html">
+      <div class="card-icon">&#128674;</div>
+      <h2>TMS 运输管理系统</h2>
+      <div class="card-full">Transport Management System</div>
+      <div class="card-desc">订舱拖车、多运输模式、物流商管控、费用结算、关务协同全链路术语。</div>
+      <div class="card-stats">
+        <div class="card-stat"><span class="dot"></span><span id="tmsTotal">44</span> 个术语</div>
+        <div class="card-stat"><span class="dot"></span>闪卡 / 测验 / 配对</div>
+      </div>
+      <div class="card-progress">
+        <div class="progress-bar"><div class="progress-fill" id="tmsProgress" style="width:0%"></div></div>
+        <div class="progress-label"><span>学习进度</span><span id="tmsPercent">0%</span></div>
+      </div>
+      <div class="card-arrow">&#8594;</div>
+    </a>
+
+    <a class="card yms" href="yms-learning.html">
+      <div class="card-icon">&#128230;</div>
+      <h2>YMS 堆场管理系统</h2>
+      <div class="card-full">Yard Management System</div>
+      <div class="card-desc">堆场柜位、作业流程、柜状态管控、TMS/WMS 协同、三系统联动术语。</div>
+      <div class="card-stats">
+        <div class="card-stat"><span class="dot"></span><span id="ymsTotal">32</span> 个术语</div>
+        <div class="card-stat"><span class="dot"></span>间隔复习 / 错题本</div>
+      </div>
+      <div class="card-progress">
+        <div class="progress-bar"><div class="progress-fill" id="ymsProgress" style="width:0%"></div></div>
+        <div class="progress-label"><span>学习进度</span><span id="ymsPercent">0%</span></div>
+      </div>
+      <div class="card-arrow">&#8594;</div>
+    </a>
+
+    <a class="card bms" href="bms-learning.html">
+      <div class="card-icon">&#128176;</div>
+      <h2>BMS 物流计费结算系统</h2>
+      <div class="card-full">Billing Management System</div>
+      <div class="card-desc">计费核算、对账管理、发票收付款、系统联动、集团管控等全模块术语。</div>
+      <div class="card-stats">
+        <div class="card-stat"><span class="dot"></span><span id="bmsTotal">42</span> 个术语</div>
+        <div class="card-stat"><span class="dot"></span>间隔复习 / 错题本</div>
+      </div>
+      <div class="card-progress">
+        <div class="progress-bar"><div class="progress-fill" id="bmsProgress" style="width:0%"></div></div>
+        <div class="progress-label"><span>学习进度</span><span id="bmsPercent">0%</span></div>
+      </div>
+      <div class="card-arrow">&#8594;</div>
+    </a>
+
+    <a class="card ff" href="ff-learning.html">
+      <div class="card-icon">&#128674;</div>
+      <h2>货代行业全套术语</h2>
+      <div class="card-full">Freight Forwarding Terminology</div>
+      <div class="card-desc">贸易术语、订舱操作、提单单证、费用附加费、空运跨境、报关清关、圈内行话全覆盖。</div>
+      <div class="card-stats">
+        <div class="card-stat"><span class="dot"></span><span id="ffTotal">111</span> 个术语</div>
+        <div class="card-stat"><span class="dot"></span>闪卡 / 测验 / 配对</div>
+      </div>
+      <div class="card-progress">
+        <div class="progress-bar"><div class="progress-fill" id="ffProgress" style="width:0%"></div></div>
+        <div class="progress-label"><span>学习进度</span><span id="ffPercent">0%</span></div>
+      </div>
+      <div class="card-arrow">&#8594;</div>
+    </a>
+  </div>
+
+  <div class="footer">
+    按 <kbd>D</kbd> 切换亮 / 暗色模式<br>
+    WMS / OMS / TMS / YMS / BMS / 货代 六大模块全覆盖
+  </div>
+</div>
+
+<script>
+const TK = 'portal_theme';
+const SKEYS = ['wms_learn_v3','bms_learn_v1','oms_learn_v1','tms_learn_v1','yms_learn_v1','ff_learn_v1'];
+function applyTheme(){
+  const t = localStorage.getItem(TK)||'dark';
+  if(t==='light') document.documentElement.classList.add('light');
+  else document.documentElement.classList.remove('light');
+  document.getElementById('btnTheme').innerHTML = t==='light'?'&#9728;':'&#9790;';
+}
+window.toggleTheme = function(){
+  const cur = document.documentElement.classList.contains('light')?'light':'dark';
+  const next = cur==='light'?'dark':'light';
+  localStorage.setItem(TK, next);
+  try{
+    SKEYS.forEach(k=>{const d=JSON.parse(localStorage.getItem(k)||'{}');d.theme=next;localStorage.setItem(k,JSON.stringify(d))});
+  }catch(e){}
+  applyTheme();
+};
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  if(e.key==='d'||e.key==='D'){e.preventDefault();toggleTheme()}
+});
+applyTheme();
+
+function readProgress(){
+  const cfg=[
+    {key:'wms_learn_v3',total:86,pre:'wms'},
+    {key:'oms_learn_v1',total:23,pre:'oms'},
+    {key:'tms_learn_v1',total:44,pre:'tms'},
+    {key:'yms_learn_v1',total:32,pre:'yms'},
+    {key:'bms_learn_v1',total:42,pre:'bms'},
+    {key:'ff_learn_v1',total:111,pre:'ff'}
+  ];
+  cfg.forEach(c=>{
+    try{
+      const d=JSON.parse(localStorage.getItem(c.key)||'{}');
+      const m=Object.keys(d.mastered||{}).length;
+      const p=Math.round(m/c.total*100);
+      document.getElementById(c.pre+'Total').textContent=c.total;
+      document.getElementById(c.pre+'Progress').style.width=p+'%';
+      document.getElementById(c.pre+'Percent').textContent=p+'%';
+    }catch(e){}
+  });
+}
+readProgress();
+</script>
+</body>
+</html>

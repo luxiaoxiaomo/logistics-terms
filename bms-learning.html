@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMS 物流计费结算系统术语学习</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0f1117;--surface:#1a1d27;--card:#222536;--card-hover:#2a2e42;
+  --border:#2e3247;--text:#e4e6f0;--text-dim:#8b8fa7;--text-muted:#5c6078;
+  --accent:#f59e0b;--accent-light:#fbbf24;--accent-bg:rgba(245,158,11,.1);
+  --green:#4ade80;--green-bg:rgba(74,222,128,.1);
+  --red:#f87171;--red-bg:rgba(248,113,113,.1);
+  --orange:#fb923c;--orange-bg:rgba(251,146,60,.1);
+  --purple:#a78bfa;--purple-bg:rgba(167,139,250,.1);
+  --cyan:#22d3ee;--cyan-bg:rgba(34,211,238,.1);
+  --blue:#6c8aff;--blue-bg:rgba(108,138,255,.1);
+  --radius:12px;--radius-sm:8px;
+  --transition:all .25s cubic-bezier(.4,0,.2,1);
+}
+html.light{
+  --bg:#f5f6fa;--surface:#fff;--card:#f0f1f6;--card-hover:#e8e9f0;
+  --border:#dddee6;--text:#1a1d27;--text-dim:#5c6078;--text-muted:#8b8fa7;
+  --accent:#d97706;--accent-light:#b45309;--accent-bg:rgba(217,119,6,.08);
+  --green:#16a34a;--green-bg:rgba(22,163,74,.08);
+  --red:#dc2626;--red-bg:rgba(220,38,38,.08);
+  --orange:#ea580c;--orange-bg:rgba(234,88,12,.08);
+  --purple:#7c3aed;--purple-bg:rgba(124,58,237,.08);
+  --cyan:#0891b2;--cyan-bg:rgba(8,145,178,.08);
+  --blue:#4f6df5;--blue-bg:rgba(79,109,245,.08);
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh;transition:background .3s,color .3s}
+::selection{background:var(--accent);color:#fff}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--text-muted)}
+.app{max-width:1200px;margin:0 auto;padding:20px}
+
+.header{text-align:center;padding:48px 20px 32px;position:relative}
+.header h1{font-size:2.2em;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--orange),var(--red));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+.header p{color:var(--text-dim);font-size:1.05em;max-width:640px;margin:0 auto}
+.header-actions{position:absolute;right:20px;top:48px;display:flex;gap:8px}
+.icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1em;transition:var(--transition)}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--card)}
+
+.stats-bar{display:flex;gap:12px;margin:24px 0;flex-wrap:wrap;justify-content:center}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 22px;display:flex;align-items:center;gap:10px;min-width:140px;justify-content:center;transition:var(--transition)}
+.stat-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.2em}
+.stat-icon.gold{background:var(--accent-bg);color:var(--accent)}
+.stat-icon.green{background:var(--green-bg);color:var(--green)}
+.stat-icon.orange{background:var(--orange-bg);color:var(--orange)}
+.stat-icon.purple{background:var(--purple-bg);color:var(--purple)}
+.stat-icon.cyan{background:var(--cyan-bg);color:var(--cyan)}
+.stat-info{text-align:left}
+.stat-num{font-size:1.4em;font-weight:700;line-height:1.2}
+.stat-label{font-size:.78em;color:var(--text-dim)}
+
+.tabs{display:flex;gap:6px;margin:28px 0 20px;background:var(--surface);border-radius:var(--radius);padding:6px;border:1px solid var(--border);overflow-x:auto}
+.tab{padding:10px 20px;border-radius:var(--radius-sm);cursor:pointer;font-size:.92em;font-weight:500;color:var(--text-dim);transition:var(--transition);white-space:nowrap;border:none;background:none;flex-shrink:0;position:relative}
+.tab:hover{color:var(--text);background:var(--card)}
+.tab.active{color:#fff;background:var(--accent);box-shadow:0 2px 12px var(--accent-bg)}
+.tab-badge{position:absolute;top:4px;right:4px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:.7em;display:flex;align-items:center;justify-content:center;padding:0 4px;font-weight:700;line-height:1}
+
+.search-box{position:relative;margin-bottom:20px}
+.search-box input{width:100%;padding:14px 20px 14px 48px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-size:1em;transition:var(--transition);outline:none}
+.search-box input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
+.search-box input::placeholder{color:var(--text-muted)}
+.search-box svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--text-muted);pointer-events:none}
+
+.panel{display:none}.panel.active{display:block}
+
+/* Browse */
+.module-section{margin-bottom:28px}
+.module-header{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;transition:var(--transition);user-select:none}
+.module-header:hover{border-color:var(--accent);background:var(--card)}
+.module-header.open{border-bottom-left-radius:0;border-bottom-right-radius:0;border-color:var(--accent);background:var(--card)}
+.module-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3em;flex-shrink:0}
+.module-title{font-size:1.1em;font-weight:600;flex:1}
+.module-count{font-size:.82em;color:var(--text-dim);background:var(--bg);padding:3px 10px;border-radius:20px}
+.module-arrow{color:var(--text-dim);transition:transform .3s;font-size:.9em}
+.module-header.open .module-arrow{transform:rotate(180deg)}
+.module-body{display:none;border:1px solid var(--border);border-top:none;border-radius:0 0 var(--radius) var(--radius);background:var(--surface);overflow:hidden}
+.module-header.open+.module-body{display:block}
+.term-item{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;gap:16px;align-items:flex-start;transition:var(--transition);cursor:pointer}
+.term-item:last-child{border-bottom:none}
+.term-item:hover{background:var(--card)}
+.term-item.mastered{opacity:.55}
+.term-name{font-weight:600;color:var(--accent-light);white-space:nowrap;min-width:120px;flex-shrink:0;display:flex;align-items:center;gap:8px}
+.term-desc{color:var(--text-dim);font-size:.95em;flex:1}
+.term-actions{display:flex;gap:6px;flex-shrink:0;align-items:center}
+.btn-master{width:30px;height:30px;border-radius:50%;border:2px solid var(--border);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--transition);color:var(--text-muted);font-size:.9em}
+.btn-master:hover{border-color:var(--green);color:var(--green)}
+.btn-master.done{border-color:var(--green);background:var(--green);color:#fff}
+.sr-badge{font-size:.7em;padding:2px 6px;border-radius:4px;margin-left:4px;font-weight:500}
+.sr-badge.due{background:var(--red-bg);color:var(--red)}
+.sr-badge.soon{background:var(--orange-bg);color:var(--orange)}
+.sr-badge.good{background:var(--green-bg);color:var(--green)}
+
+/* Flashcard */
+.flashcard-controls{display:flex;gap:10px;margin-bottom:20px;align-items:center;flex-wrap:wrap}
+.flashcard-controls select{padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-size:.9em;cursor:pointer;outline:none}
+.flashcard-controls select:focus{border-color:var(--accent)}
+.fc-progress{margin-left:auto;color:var(--text-dim);font-size:.9em}
+.flashcard-stage{perspective:1000px;margin:0 auto;max-width:600px}
+.flashcard{width:100%;min-height:320px;position:relative;cursor:pointer;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.flashcard.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--radius);padding:40px 32px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid var(--border)}
+.fc-front{background:linear-gradient(145deg,var(--card),var(--surface))}
+.fc-back{background:linear-gradient(145deg,var(--card),var(--surface));transform:rotateY(180deg)}
+.fc-label{font-size:.8em;color:var(--text-muted);margin-bottom:12px;text-transform:uppercase;letter-spacing:2px}
+.fc-term{font-size:1.8em;font-weight:700;color:var(--accent-light);margin-bottom:8px}
+.fc-desc{font-size:1.15em;color:var(--text);line-height:1.8;max-width:500px}
+.fc-module{font-size:.8em;color:var(--purple);margin-top:16px;background:var(--purple-bg);padding:4px 12px;border-radius:20px}
+.fc-sr-info{font-size:.78em;color:var(--text-muted);margin-top:12px}
+.fc-nav{display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.fc-btn{padding:12px 28px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-size:.95em;transition:var(--transition);display:flex;align-items:center;gap:8px}
+.fc-btn:hover{border-color:var(--accent);background:var(--card)}
+.fc-btn.know{border-color:var(--green);color:var(--green)}.fc-btn.know:hover{background:var(--green-bg)}
+.fc-btn.dunno{border-color:var(--red);color:var(--red)}.fc-btn.dunno:hover{background:var(--red-bg)}
+.fc-btn.shuffle{border-color:var(--orange);color:var(--orange)}.fc-btn.shuffle:hover{background:var(--orange-bg)}
+.fc-btn .key-hint{font-size:.72em;opacity:.5;margin-left:2px}
+
+/* Quiz */
+.quiz-setup{max-width:500px;margin:0 auto;text-align:center;padding:40px 20px}
+.quiz-setup h2{font-size:1.5em;margin-bottom:8px}
+.quiz-setup p{color:var(--text-dim);margin-bottom:28px}
+.quiz-options{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.quiz-opt{padding:14px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;text-align:left;transition:var(--transition)}
+.quiz-opt:hover{border-color:var(--accent);background:var(--card)}
+.quiz-opt.selected{border-color:var(--accent);background:var(--accent-bg)}
+.quiz-opt .opt-label{font-weight:500}.quiz-opt .opt-desc{font-size:.82em;color:var(--text-dim)}
+.btn-start{padding:14px 40px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius-sm);font-size:1em;font-weight:600;cursor:pointer;transition:var(--transition)}
+.btn-start:hover{box-shadow:0 4px 20px var(--accent-bg)}
+.quiz-area{max-width:650px;margin:0 auto}
+.quiz-progress{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.quiz-bar{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.quiz-bar-fill{height:100%;background:var(--accent);transition:width .4s;border-radius:3px}
+.quiz-num{font-size:.85em;color:var(--text-dim);white-space:nowrap}
+.quiz-question{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;margin-bottom:16px}
+.quiz-q-label{font-size:.8em;color:var(--text-muted);margin-bottom:12px}
+.quiz-q-text{font-size:1.2em;font-weight:600;line-height:1.6}
+.quiz-answers{display:flex;flex-direction:column;gap:10px}
+.quiz-ans{padding:16px 20px;background:var(--surface);border:2px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;transition:var(--transition);font-size:.98em;text-align:left;position:relative}
+.quiz-ans:hover:not(.disabled){border-color:var(--accent);background:var(--card)}
+.quiz-ans.correct{border-color:var(--green);background:var(--green-bg);color:var(--green)}
+.quiz-ans.wrong{border-color:var(--red);background:var(--red-bg);color:var(--red)}
+.quiz-ans.show-correct{border-color:var(--green);background:var(--green-bg)}
+.quiz-ans.disabled{cursor:default;opacity:.7}
+.quiz-ans .ans-key{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:.75em;color:var(--text-muted);opacity:.5;background:var(--bg);padding:2px 8px;border-radius:4px}
+.quiz-explain{margin-top:16px;padding:16px;background:var(--accent-bg);border-radius:var(--radius-sm);color:var(--text-dim);font-size:.92em;display:none;line-height:1.7}
+.quiz-explain.show{display:block}
+.quiz-next-wrap{text-align:center;margin-top:20px}
+.quiz-result{text-align:center;padding:40px 20px}
+.quiz-result h2{font-size:1.8em;margin-bottom:8px}
+.quiz-score{font-size:4em;font-weight:800;margin:16px 0}
+.quiz-score.great{color:var(--green)}.quiz-score.ok{color:var(--orange)}.quiz-score.bad{color:var(--red)}
+.quiz-result p{color:var(--text-dim);margin-bottom:28px}
+.quiz-wrong-list{text-align:left;max-width:500px;margin:0 auto 28px}
+.quiz-wrong-item{padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:8px}
+.quiz-wrong-item .qw-term{font-weight:600;color:var(--red);margin-bottom:4px}
+.quiz-wrong-item .qw-desc{font-size:.88em;color:var(--text-dim)}
+
+/* Match */
+.match-area{max-width:700px;margin:0 auto}
+.match-timer{text-align:center;font-size:1.3em;font-weight:600;margin-bottom:20px;color:var(--cyan)}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.match-col-header{font-size:.82em;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;text-align:center}
+.match-col{display:flex;flex-direction:column;gap:8px}
+.match-card{padding:14px 16px;background:var(--surface);border:2px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;transition:var(--transition);font-size:.92em;text-align:center;min-height:52px;display:flex;align-items:center;justify-content:center}
+.match-card:hover:not(.matched){border-color:var(--accent)}
+.match-card.selected{border-color:var(--accent);background:var(--accent-bg);box-shadow:0 0 12px var(--accent-bg)}
+.match-card.matched{border-color:var(--green);background:var(--green-bg);opacity:.5;cursor:default}
+.match-card.wrong-flash{border-color:var(--red);background:var(--red-bg);animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.match-result{text-align:center;padding:32px;font-size:1.2em}
+
+/* Wrong book */
+.wrong-empty{text-align:center;padding:60px 20px;color:var(--text-dim)}
+.wrong-empty .big-icon{font-size:4em;margin-bottom:16px;opacity:.3}
+.wrong-stats{display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.wrong-stat{flex:1;min-width:120px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;text-align:center}
+.wrong-stat .ws-num{font-size:1.8em;font-weight:700}.wrong-stat .ws-label{font-size:.82em;color:var(--text-dim)}
+.wrong-term{padding:16px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:10px;display:flex;gap:16px;align-items:center;transition:var(--transition)}
+.wrong-term:hover{border-color:var(--accent)}
+.wrong-term .wt-count{min-width:48px;height:48px;border-radius:10px;background:var(--red-bg);color:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:1.2em;flex-shrink:0}
+.wrong-term .wt-count small{font-size:.55em;font-weight:400;opacity:.7}
+.wrong-term .wt-name{font-weight:600;color:var(--accent-light)}
+.wrong-term .wt-desc{font-size:.88em;color:var(--text-dim);margin-top:2px}
+.wrong-term .wt-module{font-size:.75em;color:var(--purple);background:var(--purple-bg);padding:2px 8px;border-radius:4px;margin-top:4px;display:inline-block}
+.wrong-term .wt-body{flex:1}
+.wrong-term .wt-del{width:28px;height:28px;border-radius:50%;border:1px solid var(--border);background:none;color:var(--text-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:var(--transition);font-size:.9em}
+.wrong-term .wt-del:hover{border-color:var(--red);color:var(--red);background:var(--red-bg)}
+
+/* Formula */
+.formula-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin-bottom:20px}
+.formula-section h3{font-size:1.15em;font-weight:600;margin-bottom:16px;color:var(--accent-light);display:flex;align-items:center;gap:10px}
+.formula-block{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:20px;margin-bottom:12px;font-size:.95em;line-height:2}
+.formula-block strong{color:var(--cyan)}
+.formula-block .tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.82em;margin:0 2px}
+.tag.fee{background:var(--accent-bg);color:var(--accent)}
+.tag.bill{background:var(--green-bg);color:var(--green)}
+.tag.fin{background:var(--purple-bg);color:var(--purple)}
+.tag.sys{background:var(--cyan-bg);color:var(--cyan)}
+.tag.ctrl{background:var(--red-bg);color:var(--red)}
+.tag.link{background:var(--blue-bg);color:var(--blue)}
+.mnemonic{background:var(--card);border-left:3px solid var(--accent);padding:16px 20px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin:12px 0;font-size:.95em;color:var(--text-dim);line-height:1.8}
+.mnemonic em{color:var(--accent-light);font-style:normal;font-weight:600}
+
+/* Shortcuts overlay */
+.shortcut-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:1000;backdrop-filter:blur(4px)}
+.shortcut-overlay.show{display:flex}
+.shortcut-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;max-width:480px;width:90%;max-height:80vh;overflow-y:auto}
+.shortcut-panel h2{font-size:1.3em;margin-bottom:20px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.shortcut-panel h2 .close-sc{cursor:pointer;color:var(--text-muted);font-size:1.2em;background:none;border:none}
+.shortcut-panel h2 .close-sc:hover{color:var(--text)}
+.sc-group{margin-bottom:20px}
+.sc-group h3{font-size:.85em;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.sc-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.sc-row:last-child{border-bottom:none}
+.sc-key{display:flex;gap:4px}
+.sc-key kbd{background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:3px 8px;font-size:.82em;font-family:inherit;color:var(--text-dim);min-width:28px;text-align:center}
+.sc-desc{font-size:.9em;color:var(--text-dim)}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 24px;color:var(--text);font-size:.92em;z-index:999;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:768px){
+  .header h1{font-size:1.6em}
+  .header-actions{position:static;justify-content:center;margin-top:12px}
+  .stats-bar{gap:8px}.stat-card{min-width:100px;padding:10px 12px}.stat-card .stat-num{font-size:1.1em}
+  .tabs{gap:4px;padding:4px}.tab{padding:8px 14px;font-size:.84em}
+  .term-item{flex-direction:column;gap:8px}.term-name{min-width:auto}
+  .match-grid{grid-template-columns:1fr}
+  .fc-term{font-size:1.4em}.flashcard{min-height:280px}
+  .fc-nav{gap:8px}.fc-btn{padding:10px 18px;font-size:.88em}
+  .fc-btn .key-hint{display:none}.quiz-ans .ans-key{display:none}
+}
+@media(max-width:480px){.app{padding:12px}.header{padding:28px 12px 20px}.header h1{font-size:1.3em}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <h1>BMS 物流计费结算系统术语学习</h1>
+    <p>货代 / 制造集团 TMS 配套场景，计费、对账、开票、成本分摊全覆盖</p>
+    <div class="header-actions">
+      <button class="icon-btn" id="btnTheme" onclick="toggleTheme()" title="切换亮/暗色 (D)">&#9790;</button>
+      <button class="icon-btn" onclick="toggleShortcuts()" title="快捷键 (?)">?</button>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-card"><div class="stat-icon gold">&#128176;</div><div class="stat-info"><div class="stat-num" id="statTotal">0</div><div class="stat-label">总术语</div></div></div>
+    <div class="stat-card"><div class="stat-icon green">&#10003;</div><div class="stat-info"><div class="stat-num" id="statMastered">0</div><div class="stat-label">已掌握</div></div></div>
+    <div class="stat-card"><div class="stat-icon orange">&#128293;</div><div class="stat-info"><div class="stat-num" id="statStreak">0</div><div class="stat-label">连续正确</div></div></div>
+    <div class="stat-card"><div class="stat-icon purple">&#127942;</div><div class="stat-info"><div class="stat-num" id="statQuiz">0%</div><div class="stat-label">测验正确率</div></div></div>
+    <div class="stat-card"><div class="stat-icon cyan">&#128337;</div><div class="stat-info"><div class="stat-num" id="statDue">0</div><div class="stat-label">待复习</div></div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="browse">&#128214; 术语浏览</button>
+    <button class="tab" data-tab="flashcard">&#127183; 闪卡记忆</button>
+    <button class="tab" data-tab="quiz">&#128221; 测验挑战</button>
+    <button class="tab" data-tab="match">&#127922; 配对游戏</button>
+    <button class="tab" data-tab="wrong">&#128210; 错题本</button>
+    <button class="tab" data-tab="formula">&#128161; 速记口诀</button>
+  </div>
+
+  <div class="search-box" id="searchBox">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" id="searchInput" placeholder="搜索术语名称或释义...">
+  </div>
+
+  <div class="panel active" id="panelBrowse"></div>
+  <div class="panel" id="panelFlashcard"></div>
+  <div class="panel" id="panelQuiz"></div>
+  <div class="panel" id="panelMatch"></div>
+  <div class="panel" id="panelWrong"></div>
+  <div class="panel" id="panelFormula"></div>
+</div>
+
+<div class="shortcut-overlay" id="shortcutOverlay" onclick="if(event.target===this)toggleShortcuts()">
+  <div class="shortcut-panel">
+    <h2>&#9000; 快捷键<button class="close-sc" onclick="toggleShortcuts()">&times;</button></h2>
+    <div class="sc-group"><h3>&#127183; 闪卡模式</h3>
+      <div class="sc-row"><span class="sc-desc">翻转卡片</span><span class="sc-key"><kbd>Space</kbd></span></div>
+      <div class="sc-row"><span class="sc-desc">上一张 / 下一张</span><span class="sc-key"><kbd>&larr;</kbd><kbd>&rarr;</kbd></span></div>
+      <div class="sc-row"><span class="sc-desc">不熟 / 已掌握</span><span class="sc-key"><kbd>1</kbd><kbd>2</kbd></span></div>
+      <div class="sc-row"><span class="sc-desc">随机打乱</span><span class="sc-key"><kbd>S</kbd></span></div>
+    </div>
+    <div class="sc-group"><h3>&#128221; 测验模式</h3>
+      <div class="sc-row"><span class="sc-desc">选择答案</span><span class="sc-key"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd></span></div>
+      <div class="sc-row"><span class="sc-desc">下一题</span><span class="sc-key"><kbd>Enter</kbd></span></div>
+    </div>
+    <div class="sc-group"><h3>&#128295; 全局</h3>
+      <div class="sc-row"><span class="sc-desc">切换亮/暗色</span><span class="sc-key"><kbd>D</kbd></span></div>
+      <div class="sc-row"><span class="sc-desc">快捷键帮助</span><span class="sc-key"><kbd>?</kbd></span></div>
+      <div class="sc-row"><span class="sc-desc">关闭弹窗</span><span class="sc-key"><kbd>Esc</kbd></span></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = [
+  { module:"基础定义与核心概念", icon:"&#128176;", color:"var(--accent)", terms:[
+    {name:"BMS",desc:"Billing Management System 物流计费结算系统，专门算物流费用、对账、开票、收付款、成本分摊的独立系统，配套 TMS/YMS/WMS 使用。"},
+    {name:"计费主体",desc:"分两类：货主结算（工厂/主机厂付物流商）、物流商结算（货代向客户收费、向船公司/拖车行付费）。"},
+    {name:"计费模板",desc:"预设一套收费规则，绑定客户/线路/柜型：比如 40HQ 上海拖车 1200/趟、THC 固定 600，系统自动套模板算钱。"},
+    {name:"阶梯价",desc:"出货量越大单价越低，BMS 按月/季度自动阶梯调价核算。"},
+    {name:"合约价（约价）",desc:"企业和货代、船公司签订长期合同价，BMS 录入合约，优先按合约计费，不按市场价。"},
+    {name:"市场价",desc:"临时散货无合约，系统抓取实时海运/拖车市场价核算。"},
+    {name:"计费维度",desc:"计价依据：按柜、按立方 CBM、按重量 KG、按车次、按票单、按整车台数（摩托主机厂）。"},
+    {name:"费用项主数据",desc:"把所有物流费标准化编码：海运费、拖车费、THC、DOC、AMS、滞箱费、查验费、堆存费、报关费等，统一归类核算。"}
+  ]},
+  { module:"计费核算", icon:"&#129518;", color:"var(--cyan)", terms:[
+    {name:"自动计费",desc:"TMS 运单完成后，BMS 自动拉取柜型、起运港、目的港、重量、运输方式，匹配模板一键算出应收/应付。"},
+    {name:"手动补费",desc:"事后产生的临时费用：查验费、冲关费、污箱费，人工录入追加到账单。"},
+    {name:"费用预估",desc:"下单时提前测算预估成本，用于报价、预算管控；和实际到账费用做差异对比。"},
+    {name:"费用重算",desc:"合约调价、柜型录入错误、附加费补录后，整批账单重新核算。"},
+    {name:"费用归并",desc:"同一客户、同一船期多票运单，所有费用合并一张账单；支持按生产工单、销售订单归集费用。"},
+    {name:"成本分摊",desc:"制造主机厂核心功能：拖车、海运、关税、堆场费，自动分摊到整车工单，核算单台摩托物流成本。"},
+    {name:"价差差异",desc:"预估费用和船公司/拖车行实际账单金额差额，系统自动标记差异台账，财务核对。"},
+    {name:"豁免条款",desc:"合约约定免滞箱、免堆存，BMS 自动识别规则，不收取对应费用。"}
+  ]},
+  { module:"对账管理", icon:"&#128203;", color:"var(--green)", terms:[
+    {name:"对账单",desc:"系统生成应收账单（向客户收钱）、应付账单（付给拖车行、船公司、报关行）。"},
+    {name:"账单核销",desc:"客户打款后，录入水单，账单标记已结清；未回款为待核销。"},
+    {name:"三方对账",desc:"货主 ↔ 货代 ↔ 船公司，三方账单数据自动比对，快速找出差额。"},
+    {name:"账单拆分",desc:"一张总账单拆分多条费用明细，区分国内费用、国际海运费、附加费，适配财务入账科目。"},
+    {name:"账单合并",desc:"同一客户当月多批出货合并月度汇总账单，减少对账次数。"},
+    {name:"差异调账",desc:"对账出现金额不符，做调账单增减应收应付，留存调整记录备查。"},
+    {name:"预对账",desc:"每月底提前同步 TMS 运单，和客户提前核对费用，避免开出发票后大额改单。"}
+  ]},
+  { module:"发票与收付款", icon:"&#128179;", color:"var(--purple)", terms:[
+    {name:"应收台账",desc:"所有该收客户的钱，按账期、客户、金额统计，自动预警逾期欠款。"},
+    {name:"应付台账",desc:"所有需要付给物流供应商的款项，管控付款计划。"},
+    {name:"账期",desc:"合约约定回款天数：现结、7 天、30 天、60 天，BMS 自动计算到期提醒。"},
+    {name:"逾期罚息",desc:"超账期未付款，按合约自动计算罚息，追加进账单。"},
+    {name:"开票匹配",desc:"账单明细自动同步开票系统，一键生成增值税专票，票、单、款三者一致。"},
+    {name:"红冲",desc:"发票开错、账单金额变更，系统做红字冲销，重新生成账单与发票。"},
+    {name:"付款申请同步 OA/P2P",desc:"应付账单审核完成，自动推送 OA 生成付款审批单，对接企业财务支付系统。"},
+    {name:"水单回写",desc:"银行转账凭证录入 BMS，自动核销对应应付/应收单据。"}
+  ]},
+  { module:"系统联动", icon:"&#128279;", color:"var(--blue)", terms:[
+    {name:"运单同步",desc:"TMS 完成装柜、开船后，运单基础数据实时推送到 BMS 作为计费依据。"},
+    {name:"堆场费用同步",desc:"YMS 产生堆存费、翻柜费、修柜费自动回传 BMS 核算。"},
+    {name:"仓储费同步",desc:"WMS 仓租、装卸费推送 BMS，统一归集全链路物流成本。"},
+    {name:"成本回写 ERP",desc:"分摊后的物流成本自动推送 ERP，计入存货成本、主营业务成本。"},
+    {name:"费用冻结",desc:"账单审核中锁定费用，禁止修改；审核完成生效。"},
+    {name:"数据中台对接",desc:"多工厂、多子公司物流费用统一汇总至 BMS 集团看板。"}
+  ]},
+  { module:"集团管控与报表", icon:"&#128202;", color:"var(--red)", terms:[
+    {name:"多主体结算隔离",desc:"集团多家子公司独立账单、独立应收应付，数据互不干扰。"},
+    {name:"内部调拨结算",desc:"集团工厂之间调货，内部物流费用自动内部记账，无需真实开票。"},
+    {name:"物流成本看板",desc:"按客户、航线、柜型、月份、生产工单统计物流单价、总成本、同比环比。"},
+    {name:"毛利核算",desc:"应收客户金额 − 应付上游物流商成本 = 单票毛利，货代企业核心指标。"},
+    {name:"费用预警",desc:"单柜物流成本超出预算阈值、逾期大额欠款、异常高额滞箱费自动弹窗预警。"}
+  ]}
+];
+
+let allTerms = [];
+DATA.forEach((m,mi)=>m.terms.forEach((t,ti)=>allTerms.push({...t,moduleIdx:mi,module:m.module,icon:m.icon,color:m.color,id:`${mi}-${ti}`})));
+
+const STORE_KEY = 'bms_learn_v1';
+let store = JSON.parse(localStorage.getItem(STORE_KEY)||'{}');
+if(!store.mastered)store.mastered={};if(!store.streak)store.streak=0;
+if(!store.quizTotal)store.quizTotal=0;if(!store.quizCorrect)store.quizCorrect=0;
+if(!store.sr)store.sr={};if(!store.wrong)store.wrong={};if(!store.theme)store.theme='dark';
+function save(){localStorage.setItem(STORE_KEY,JSON.stringify(store))}
+
+// Spaced Repetition
+const NOW=()=>Date.now(),MIN=60000,HOUR=3600000,DAY=86400000;
+function getSR(id){return store.sr[id]||{interval:0,ease:2.5,next:0,reps:0}}
+function srReview(id,q){let sr=getSR(id);if(q<2){sr.reps=0;sr.interval=MIN;sr.ease=Math.max(1.3,sr.ease-.2)}else{sr.reps++;if(sr.reps===1)sr.interval=10*MIN;else if(sr.reps===2)sr.interval=DAY;else sr.interval=sr.interval*sr.ease;if(q===3)sr.ease=Math.min(3,sr.ease+.15)}sr.next=NOW()+sr.interval;store.sr[id]=sr;save()}
+function isDue(id){const sr=store.sr[id];return sr?NOW()>=sr.next:false}
+function getDueTerms(){return allTerms.filter(t=>isDue(t.id))}
+function getSRStatus(id){const sr=store.sr[id];if(!sr)return null;if(NOW()>=sr.next)return'due';if(sr.next-NOW()<2*HOUR)return'soon';return'good'}
+function formatInterval(ms){if(ms<HOUR)return Math.round(ms/MIN)+'分钟';if(ms<DAY)return Math.round(ms/HOUR)+'小时';return Math.round(ms/DAY)+'天'}
+
+// Theme
+function applyTheme(){if(store.theme==='light')document.documentElement.classList.add('light');else document.documentElement.classList.remove('light');document.getElementById('btnTheme').innerHTML=store.theme==='light'?'&#9728;':'&#9790;'}
+window.toggleTheme=function(){store.theme=store.theme==='light'?'dark':'light';save();applyTheme();showToast(store.theme==='light'?'已切换到浅色模式':'已切换到深色模式')};
+applyTheme();
+
+// Toast
+let toastTimer;
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2000)}
+
+// Tabs
+let currentTab='browse';
+const tabs=document.querySelectorAll('.tab');
+const panels={browse:document.getElementById('panelBrowse'),flashcard:document.getElementById('panelFlashcard'),quiz:document.getElementById('panelQuiz'),match:document.getElementById('panelMatch'),wrong:document.getElementById('panelWrong'),formula:document.getElementById('panelFormula')};
+tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));t.classList.add('active');Object.values(panels).forEach(p=>p.classList.remove('active'));panels[t.dataset.tab].classList.add('active');currentTab=t.dataset.tab;document.getElementById('searchBox').style.display=currentTab==='browse'?'block':'none';if(currentTab==='flashcard')initFlashcard();if(currentTab==='match')initMatch();if(currentTab==='wrong')renderWrongBook()}));
+
+function updateStats(){
+  document.getElementById('statTotal').textContent=allTerms.length;
+  document.getElementById('statMastered').textContent=Object.keys(store.mastered).length;
+  document.getElementById('statStreak').textContent=store.streak;
+  document.getElementById('statQuiz').textContent=(store.quizTotal?Math.round(store.quizCorrect/store.quizTotal*100):0)+'%';
+  const dc=getDueTerms().length;document.getElementById('statDue').textContent=dc;
+  document.querySelectorAll('.tab-badge').forEach(b=>b.remove());
+  if(dc>0){const b=document.createElement('span');b.className='tab-badge';b.textContent=dc>99?'99+':dc;document.querySelector('[data-tab="flashcard"]').appendChild(b)}
+  const wc=Object.keys(store.wrong).length;
+  if(wc>0){const b=document.createElement('span');b.className='tab-badge';b.textContent=wc>99?'99+':wc;document.querySelector('[data-tab="wrong"]').appendChild(b)}
+}
+
+// Browse
+function renderBrowse(filter=''){
+  const el=document.getElementById('panelBrowse'),fl=filter.toLowerCase();let html='';
+  DATA.forEach((m,mi)=>{
+    const filtered=m.terms.filter(t=>!fl||t.name.toLowerCase().includes(fl)||t.desc.toLowerCase().includes(fl));
+    if(!filtered.length)return;
+    html+=`<div class="module-section"><div class="module-header" onclick="this.classList.toggle('open')"><div class="module-icon" style="background:${m.color}22;color:${m.color}">${m.icon}</div><div class="module-title">${m.module}</div><div class="module-count">${filtered.length} 个术语</div><div class="module-arrow">&#9660;</div></div><div class="module-body">${filtered.map((t,ti)=>{const tid=`${mi}-${ti}`,mastered=store.mastered[tid],ss=getSRStatus(tid);let sb='';if(ss==='due')sb='<span class="sr-badge due">待复习</span>';else if(ss==='soon')sb='<span class="sr-badge soon">即将到期</span>';else if(ss==='good')sb='<span class="sr-badge good">已复习</span>';return`<div class="term-item ${mastered?'mastered':''}"><div class="term-name">${t.name}${sb}</div><div class="term-desc">${t.desc}</div><div class="term-actions"><button class="btn-master ${mastered?'done':''}" onclick="event.stopPropagation();toggleMaster('${tid}',this)" title="${mastered?'取消掌握':'标记已掌握'}">${mastered?'&#10003;':'&#9675;'}</button></div></div>`}).join('')}</div></div>`;
+  });
+  el.innerHTML=html;if(fl)document.querySelectorAll('.module-header').forEach(h=>h.classList.add('open'));
+}
+window.toggleMaster=function(tid,btn){if(store.mastered[tid]){delete store.mastered[tid];btn.classList.remove('done');btn.innerHTML='&#9675;';btn.closest('.term-item').classList.remove('mastered')}else{store.mastered[tid]=1;btn.classList.add('done');btn.innerHTML='&#10003;';btn.closest('.term-item').classList.add('mastered')}save();updateStats()};
+document.getElementById('searchInput').addEventListener('input',e=>renderBrowse(e.target.value));
+renderBrowse();
+
+// Flashcard
+let fcDeck=[],fcIdx=0;
+function initFlashcard(){
+  const dc=getDueTerms().length,p=document.getElementById('panelFlashcard');
+  p.innerHTML=`<div class="flashcard-controls"><select id="fcFilter"><option value="all">全部术语</option><option value="unmastered">未掌握</option><option value="due" ${dc?'':'disabled'}>&#128337; 待复习 (${dc})</option>${DATA.map((m,i)=>`<option value="${i}">${m.icon} ${m.module}</option>`).join('')}</select><button class="fc-btn shuffle" onclick="shuffleDeck()">&#128256; 打乱 <span class="key-hint">[S]</span></button><div class="fc-progress" id="fcProgress"></div></div><div class="flashcard-stage"><div class="flashcard" id="fcCard" onclick="this.classList.toggle('flipped')"><div class="fc-face fc-front"><div class="fc-label">&#128073; 点击翻转 / 按空格键</div><div class="fc-term" id="fcTerm"></div><div class="fc-module" id="fcModule"></div><div class="fc-sr-info" id="fcSRFront"></div></div><div class="fc-face fc-back"><div class="fc-label">释义</div><div class="fc-desc" id="fcDesc"></div><div class="fc-module" id="fcModuleBack"></div><div class="fc-sr-info" id="fcSRBack"></div></div></div></div><div class="fc-nav"><button class="fc-btn" onclick="fcMove(-1)">&#9664; 上一张 <span class="key-hint">[&larr;]</span></button><button class="fc-btn dunno" onclick="fcMark(false)">&#10007; 不熟 <span class="key-hint">[1]</span></button><button class="fc-btn know" onclick="fcMark(true)">&#10003; 已掌握 <span class="key-hint">[2]</span></button><button class="fc-btn" onclick="fcMove(1)">下一张 &#9654; <span class="key-hint">[&rarr;]</span></button></div>`;
+  document.getElementById('fcFilter').addEventListener('change',buildDeck);
+  if(dc>0)document.getElementById('fcFilter').value='due';
+  buildDeck();
+}
+function buildDeck(){const v=document.getElementById('fcFilter').value;if(v==='all')fcDeck=[...allTerms];else if(v==='unmastered')fcDeck=allTerms.filter(t=>!store.mastered[t.id]);else if(v==='due')fcDeck=getDueTerms();else fcDeck=allTerms.filter(t=>t.moduleIdx===parseInt(v));if(!fcDeck.length)fcDeck=[...allTerms];fcIdx=0;showFC()}
+window.shuffleDeck=function(){for(let i=fcDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcDeck[i],fcDeck[j]]=[fcDeck[j],fcDeck[i]]}fcIdx=0;showFC();showToast('已随机打乱')};
+function showFC(){if(!fcDeck.length)return;document.getElementById('fcCard').classList.remove('flipped');const t=fcDeck[fcIdx];document.getElementById('fcTerm').textContent=t.name;document.getElementById('fcDesc').textContent=t.desc;document.getElementById('fcModule').textContent=t.module;document.getElementById('fcModuleBack').textContent=t.module;document.getElementById('fcProgress').textContent=`${fcIdx+1} / ${fcDeck.length}`;const sr=store.sr[t.id];let si='首次学习';if(sr){si=isDue(t.id)?'&#128308; 需要复习':`下次复习：${formatInterval(sr.next-NOW())}后`}document.getElementById('fcSRFront').innerHTML=si;document.getElementById('fcSRBack').innerHTML=si}
+window.fcMove=function(d){fcIdx=(fcIdx+d+fcDeck.length)%fcDeck.length;showFC()};
+window.fcMark=function(know){const t=fcDeck[fcIdx];if(know){store.mastered[t.id]=1;store.streak++;srReview(t.id,2);showToast('&#10003; 已掌握 — '+formatInterval(getSR(t.id).interval)+'后复习')}else{delete store.mastered[t.id];store.streak=0;srReview(t.id,0);showToast('已标记不熟 — 稍后再次出现')}save();updateStats();fcMove(1)};
+
+// Quiz
+let quizTerms=[],quizIdx=0,quizScore=0,quizMode='desc2term',quizWrong=[],quizAnswered=false;
+(function(){document.getElementById('panelQuiz').innerHTML=`<div id="quizSetup" class="quiz-setup"><h2>&#128221; 测验挑战</h2><p>检验你对 BMS 计费结算术语的掌握程度</p><div class="quiz-options"><div class="quiz-opt selected" data-mode="desc2term" onclick="selectQuizMode(this)"><div><div class="opt-label">看释义选术语</div><div class="opt-desc">给出释义，选择正确的术语名称</div></div></div><div class="quiz-opt" data-mode="term2desc" onclick="selectQuizMode(this)"><div><div class="opt-label">看术语选释义</div><div class="opt-desc">给出术语名称，选择正确的释义</div></div></div><div class="quiz-opt" data-mode="wrong_only" onclick="selectQuizMode(this)"><div><div class="opt-label">&#128210; 错题专练</div><div class="opt-desc">只从错题本中出题，专项突破</div></div></div></div><button class="btn-start" onclick="startQuiz()">开始测验（10 题）</button></div><div id="quizArea" class="quiz-area" style="display:none"></div>`})();
+window.selectQuizMode=function(el){document.querySelectorAll('.quiz-opt').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');quizMode=el.dataset.mode};
+window.startQuiz=function(){let pool;if(quizMode==='wrong_only'){const wi=Object.keys(store.wrong);pool=allTerms.filter(t=>wi.includes(t.id));if(pool.length<4){showToast('错题不足 4 个，无法出题');return}quizMode='desc2term'}else pool=[...allTerms];quizTerms=pool.sort(()=>Math.random()-.5).slice(0,Math.min(10,pool.length));quizIdx=0;quizScore=0;quizWrong=[];quizAnswered=false;document.getElementById('quizSetup').style.display='none';document.getElementById('quizArea').style.display='block';showQuestion()};
+function showQuestion(){if(quizIdx>=quizTerms.length){showResult();return}quizAnswered=false;const area=document.getElementById('quizArea'),q=quizTerms[quizIdx];let opts=[q];while(opts.length<4){const r=allTerms[Math.floor(Math.random()*allTerms.length)];if(!opts.find(o=>o.id===r.id))opts.push(r)}opts.sort(()=>Math.random()-.5);const ci=opts.findIndex(o=>o.id===q.id),d2t=quizMode==='desc2term',keys=['1','2','3','4'];area.innerHTML=`<div class="quiz-progress"><div class="quiz-bar"><div class="quiz-bar-fill" style="width:${quizIdx/quizTerms.length*100}%"></div></div><div class="quiz-num">${quizIdx+1}/${quizTerms.length}</div></div><div class="quiz-question"><div class="quiz-q-label">${d2t?'以下释义对应哪个术语？':'以下术语的正确释义是？'}</div><div class="quiz-q-text">${d2t?q.desc:q.name}</div></div><div class="quiz-answers">${opts.map((o,i)=>`<button class="quiz-ans" data-idx="${i}" data-correct="${i===ci}" onclick="checkAnswer(this,${i===ci})">${d2t?o.name:o.desc}<span class="ans-key">${keys[i]}</span></button>`).join('')}</div><div class="quiz-explain" id="quizExplain"><strong>${q.name}</strong>：${q.desc}<br>所属模块：${q.module}</div><div class="quiz-next-wrap" id="quizNextWrap" style="display:none"><button class="fc-btn" onclick="quizIdx++;showQuestion()" style="margin:0 auto">下一题 &#9654; <span class="key-hint">[Enter]</span></button></div>`}
+window.checkAnswer=function(btn,correct){if(quizAnswered)return;quizAnswered=true;document.querySelectorAll('.quiz-ans').forEach(b=>{b.classList.add('disabled');if(b.dataset.correct==='true')b.classList.add('show-correct')});const ct=quizTerms[quizIdx];if(correct){btn.classList.add('correct');quizScore++;store.streak++;store.quizCorrect++;srReview(ct.id,2)}else{btn.classList.add('wrong');store.streak=0;quizWrong.push(ct);srReview(ct.id,0);if(!store.wrong[ct.id])store.wrong[ct.id]={count:0,lastTime:0};store.wrong[ct.id].count++;store.wrong[ct.id].lastTime=NOW()}store.quizTotal++;save();updateStats();document.getElementById('quizExplain').classList.add('show');document.getElementById('quizNextWrap').style.display='block'};
+function showResult(){const pct=Math.round(quizScore/quizTerms.length*100),cls=pct>=80?'great':pct>=50?'ok':'bad',emoji=pct>=80?'&#127881;':pct>=50?'&#128170;':'&#128556;';let wh='';if(quizWrong.length)wh=`<div class="quiz-wrong-list"><h3 style="margin-bottom:12px;font-size:1em;color:var(--text-dim)">&#128210; 已加入错题本：</h3>${quizWrong.map(t=>`<div class="quiz-wrong-item"><div class="qw-term">${t.name}</div><div class="qw-desc">${t.desc}</div></div>`).join('')}</div>`;document.getElementById('quizArea').innerHTML=`<div class="quiz-result"><h2>${emoji} 测验完成！</h2><div class="quiz-score ${cls}">${pct}%</div><p>答对 ${quizScore} / ${quizTerms.length} 题</p>${wh}<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button class="btn-start" onclick="document.getElementById('quizSetup').style.display='block';document.getElementById('quizArea').style.display='none'">再来一轮</button>${quizWrong.length?'<button class="fc-btn" onclick="switchTab(\'wrong\')" style="border-color:var(--red);color:var(--red)">&#128210; 查看错题本</button>':''}</div></div>`}
+window.switchTab=function(tab){document.querySelector(`[data-tab="${tab}"]`).click()};
+
+// Match
+let matchPairs=[],matchSelected=null,matchCount=0,matchTimer=0,matchInterval=null;
+function initMatch(){document.getElementById('panelMatch').innerHTML=`<div class="match-area"><div style="text-align:center;margin-bottom:20px"><h2 style="margin-bottom:4px">&#127922; 术语配对</h2><p style="color:var(--text-dim);font-size:.92em">把左边的术语与右边的释义配对</p></div><div style="text-align:center;margin-bottom:16px"><select id="matchFilter" style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-size:.9em;cursor:pointer"><option value="all">全部随机</option>${DATA.map((m,i)=>`<option value="${i}">${m.icon} ${m.module}</option>`).join('')}</select><button class="fc-btn" onclick="startMatch()" style="display:inline-flex;margin-left:8px">开始配对</button></div><div class="match-timer" id="matchTimerDisplay">00:00</div><div class="match-grid" id="matchGrid"></div><div id="matchResult"></div></div>`;startMatch()}
+window.startMatch=function(){const v=document.getElementById('matchFilter')?.value||'all';let pool=v==='all'?[...allTerms]:allTerms.filter(t=>t.moduleIdx===parseInt(v));pool.sort(()=>Math.random()-.5);matchPairs=pool.slice(0,6);matchSelected=null;matchCount=0;matchTimer=0;clearInterval(matchInterval);document.getElementById('matchTimerDisplay').textContent='00:00';matchInterval=setInterval(()=>{matchTimer++;document.getElementById('matchTimerDisplay').textContent=String(Math.floor(matchTimer/60)).padStart(2,'0')+':'+String(matchTimer%60).padStart(2,'0')},1000);const l=[...matchPairs].sort(()=>Math.random()-.5),r=[...matchPairs].sort(()=>Math.random()-.5);document.getElementById('matchGrid').innerHTML=`<div class="match-col"><div class="match-col-header">术语</div>${l.map(t=>`<div class="match-card" data-side="left" data-id="${t.id}" onclick="matchClick(this)">${t.name}</div>`).join('')}</div><div class="match-col"><div class="match-col-header">释义</div>${r.map(t=>`<div class="match-card" data-side="right" data-id="${t.id}" onclick="matchClick(this)" style="font-size:.85em">${t.desc.length>40?t.desc.slice(0,40)+'...':t.desc}</div>`).join('')}</div>`;document.getElementById('matchResult').innerHTML=''};
+window.matchClick=function(c){if(c.classList.contains('matched'))return;if(matchSelected&&matchSelected.dataset.side===c.dataset.side){matchSelected.classList.remove('selected');if(matchSelected===c){matchSelected=null;return}matchSelected=c;c.classList.add('selected');return}if(!matchSelected){matchSelected=c;c.classList.add('selected');return}if(matchSelected.dataset.id===c.dataset.id){matchSelected.classList.remove('selected');matchSelected.classList.add('matched');c.classList.add('matched');matchCount++;matchSelected=null;if(matchCount===matchPairs.length){clearInterval(matchInterval);document.getElementById('matchResult').innerHTML=`<div class="match-result">&#127881; 全部配对完成！用时 ${String(Math.floor(matchTimer/60)).padStart(2,'0')}:${String(matchTimer%60).padStart(2,'0')}<br><button class="fc-btn" onclick="startMatch()" style="margin:12px auto;display:inline-flex">再来一轮</button></div>`}}else{c.classList.add('wrong-flash');matchSelected.classList.add('wrong-flash');const s=matchSelected;setTimeout(()=>{c.classList.remove('wrong-flash');s.classList.remove('wrong-flash');s.classList.remove('selected')},500);matchSelected=null}};
+
+// Wrong Book
+function renderWrongBook(){const p=document.getElementById('panelWrong'),wi=Object.keys(store.wrong);if(!wi.length){p.innerHTML=`<div class="wrong-empty"><div class="big-icon">&#127881;</div><h2 style="margin-bottom:8px">错题本是空的</h2><p>在测验中答错的术语会自动收集到这里</p></div>`;return}const wt=wi.map(id=>{const t=allTerms.find(x=>x.id===id);return t?{...t,wrongCount:store.wrong[id].count}:null}).filter(Boolean).sort((a,b)=>b.wrongCount-a.wrongCount);const tw=wt.reduce((s,t)=>s+t.wrongCount,0);p.innerHTML=`<div class="wrong-stats"><div class="wrong-stat"><div class="ws-num" style="color:var(--red)">${wt.length}</div><div class="ws-label">错题术语</div></div><div class="wrong-stat"><div class="ws-num" style="color:var(--orange)">${tw}</div><div class="ws-label">累计答错</div></div><div class="wrong-stat"><div class="ws-num" style="color:var(--accent)">${wt.filter(t=>t.wrongCount>=3).length}</div><div class="ws-label">高频错题 (&ge;3)</div></div></div><div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap"><button class="fc-btn dunno" onclick="startWrongQuiz()">&#128210; 错题专练</button><button class="fc-btn" onclick="clearWrongBook()" style="margin-left:auto;border-color:var(--text-muted);color:var(--text-muted)">&#128465; 清空错题本</button></div>${wt.map(t=>`<div class="wrong-term"><div class="wt-count">${t.wrongCount}<small>次</small></div><div class="wt-body"><div class="wt-name">${t.name}</div><div class="wt-desc">${t.desc}</div><div class="wt-module">${t.module}</div></div><button class="wt-del" onclick="removeWrong('${t.id}')" title="移出错题本">&times;</button></div>`).join('')}`}
+window.removeWrong=function(id){delete store.wrong[id];save();updateStats();renderWrongBook();showToast('已从错题本移除')};
+window.clearWrongBook=function(){store.wrong={};save();updateStats();renderWrongBook();showToast('错题本已清空')};
+window.startWrongQuiz=function(){if(Object.keys(store.wrong).length<4){showToast('错题不足 4 个');return}switchTab('quiz');setTimeout(()=>{document.querySelector('[data-mode="wrong_only"]')?.click();startQuiz()},100)};
+
+// Formula
+document.getElementById('panelFormula').innerHTML=`
+<div class="formula-section">
+  <h3>&#128218; 一句话区分四大系统</h3>
+  <div class="mnemonic"><em>TMS</em> 管运输业务、<em>BMS</em> 管收付对账、<em>WMS</em> 管仓库货位、<em>ERP</em> 管财务总账</div>
+  <div class="formula-block">
+    <strong>TMS</strong> → 记录走了什么货、哪个柜子、走哪条船 <span class="tag link">产生运单</span><br>
+    <strong>BMS</strong> → 这笔运输要收多少钱、付多少钱、对账开票 <span class="tag fee">算钱对账</span><br>
+    <strong>WMS</strong> → 货物在仓库怎么存、怎么拣、怎么发 <span class="tag sys">管货管位</span><br>
+    <strong>ERP</strong> → 所有费用入财务总账、归集成本 <span class="tag fin">财务核算</span>
+  </div>
+</div>
+<div class="formula-section">
+  <h3>&#128176; 计费核心三步</h3>
+  <div class="mnemonic"><em>模板匹配</em> → <em>自动计费</em> → <em>差异核对</em></div>
+  <div class="formula-block">
+    1. <span class="tag fee">计费模板</span> 预设好客户+线路+柜型的收费规则<br>
+    2. <span class="tag fee">自动计费</span> TMS 运单推过来，BMS 自动套模板算出应收/应付<br>
+    3. <span class="tag fee">价差差异</span> 预估金额 vs 实际账单，系统自动标记差额
+  </div>
+</div>
+<div class="formula-section">
+  <h3>&#128203; 对账三件套</h3>
+  <div class="mnemonic"><em>对账单</em>比数据、<em>差异调账</em>找差额、<em>账单核销</em>结清款</div>
+  <div class="formula-block">
+    1. <span class="tag bill">对账单</span> 系统生成应收/应付账单，和上下游比对<br>
+    2. <span class="tag bill">差异调账</span> 金额对不上？做调账单补差<br>
+    3. <span class="tag bill">账单核销</span> 客户打款，录入水单，标记已结清
+  </div>
+</div>
+<div class="formula-section">
+  <h3>&#128179; 收付款闭环</h3>
+  <div class="mnemonic"><em>账期</em>管到期、<em>开票</em>对三者、<em>水单</em>做核销</div>
+  <div class="formula-block">
+    <strong>账期</strong> → 合约约定的回款天数，到期 BMS 自动提醒<br>
+    <strong>开票匹配</strong> → 票（发票）、单（账单）、款（回款）三者一致<br>
+    <strong>红冲</strong> → 开错发票？红字冲销再重新来<br>
+    <strong>水单回写</strong> → 银行转账凭证录入，自动核销对应单据<br>
+    <strong>付款申请</strong> → 应付审核完自动推 OA，财务支付闭环
+  </div>
+</div>
+<div class="formula-section">
+  <h3>&#128279; 数据联动记忆法</h3>
+  <div class="mnemonic"><em>TMS</em> 喂运单、<em>YMS</em> 喂堆场费、<em>WMS</em> 喂仓储费、<em>BMS</em> 吃完吐给 <em>ERP</em></div>
+  <div class="formula-block">
+    <span class="tag link">TMS → BMS</span> 运单完成推过来，BMS 自动算费<br>
+    <span class="tag link">YMS → BMS</span> 堆存费、翻柜费自动回传<br>
+    <span class="tag link">WMS → BMS</span> 仓租、装卸费推过来<br>
+    <span class="tag link">BMS → ERP</span> 分摊后的物流成本回写，计入存货成本
+  </div>
+</div>
+<div class="formula-section">
+  <h3>&#128202; 集团管控口诀</h3>
+  <div class="mnemonic"><em>多主体</em>隔离账、<em>内部调拨</em>不开票、<em>毛利看板</em>盯利润</div>
+  <div class="formula-block">
+    <strong>多主体结算隔离</strong> → 子公司各算各的账，数据互不干扰<br>
+    <strong>内部调拨结算</strong> → 集团内部调货走内部记账，不用真开票<br>
+    <strong>毛利核算</strong> → 应收 − 应付 = 单票毛利，货代命脉指标<br>
+    <strong>费用预警</strong> → 超预算、逾期欠款、天价滞箱费自动报警
+  </div>
+</div>
+<div class="formula-section">
+  <h3>&#127981; 主机厂落地价值</h3>
+  <div class="formula-block">
+    <span class="tag fee">自动核算</span> 拖车/海运/堆场/报关全套费用，告别 Excel<br>
+    <span class="tag ctrl">成本分摊</span> 按整车工单自动分摊，满足单车成本核算<br>
+    <span class="tag bill">统一对账</span> 和多家货代、拖车行对账，自动标记差异<br>
+    <span class="tag fin">财务闭环</span> 账单一键同步 OA 付款审批，业务→结算全打通
+  </div>
+</div>`;
+
+// Shortcuts
+window.toggleShortcuts=function(){document.getElementById('shortcutOverlay').classList.toggle('show')};
+document.addEventListener('keydown',function(e){
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT')return;
+  const ov=document.getElementById('shortcutOverlay');
+  if(e.key==='Escape'){if(ov.classList.contains('show')){ov.classList.remove('show');e.preventDefault()}return}
+  if(e.key==='?'){toggleShortcuts();e.preventDefault();return}
+  if((e.key==='d'||e.key==='D')&&!ov.classList.contains('show')){toggleTheme();e.preventDefault();return}
+  if(ov.classList.contains('show'))return;
+  if(currentTab==='flashcard'){
+    if(e.key===' '||e.code==='Space'){e.preventDefault();const c=document.getElementById('fcCard');if(c)c.classList.toggle('flipped')}
+    else if(e.key==='ArrowLeft'){e.preventDefault();fcMove(-1)}
+    else if(e.key==='ArrowRight'){e.preventDefault();fcMove(1)}
+    else if(e.key==='1'){e.preventDefault();fcMark(false)}
+    else if(e.key==='2'){e.preventDefault();fcMark(true)}
+    else if(e.key==='s'||e.key==='S'){e.preventDefault();shuffleDeck()}
+  }
+  if(currentTab==='quiz'){
+    const area=document.getElementById('quizArea');if(!area||area.style.display==='none')return;
+    if(!quizAnswered&&e.key>='1'&&e.key<='4'){e.preventDefault();const btns=area.querySelectorAll('.quiz-ans');if(btns[parseInt(e.key)-1])btns[parseInt(e.key)-1].click()}
+    if(quizAnswered&&e.key==='Enter'){e.preventDefault();quizIdx++;showQuestion()}
+  }
+});
+
+updateStats();
+</script>
+</body>
+</html>
